@@ -1,5 +1,6 @@
 import { footerData } from '@/lib/footer-data';
 import { Copyright } from 'lucide-react';
+import { IcpBeian } from '@/components/icp-beian';
 
 function SvgIcon({ svg, className }: { svg: string; className?: string }) {
   return (
@@ -37,16 +38,19 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="mt-6 flex items-center justify-center gap-1">
-        <Copyright className="size-3.5" />
-        <a
-          href={footerData.author.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-fd-primary"
-        >
-          {footerData.author.name}
-        </a>
+      <div className="mt-6 flex flex-col items-center gap-1.5">
+        <div className="flex items-center gap-1">
+          <Copyright className="size-3.5" />
+          <a
+            href={footerData.author.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-fd-primary"
+          >
+            {footerData.author.name}
+          </a>
+        </div>
+        <IcpBeian />
       </div>
     </footer>
   );
