@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+/* 使用 Fumadocs 内置的 VitePress 配色主题，尽量贴近原站点观感 */
+@import 'fumadocs-ui/css/vitepress.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* 本地字体（沿用原站点） */
+@import '../styles/fonts/GoogleSans/GoogleSans.css';
+@import '../styles/fonts/JetBrainsMono/JetBrainsMono.css';
+
+@theme {
+  --font-sans:
+    'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* 标题字重为 Medium (500)，与原站点一致 */
+.prose :where(h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-weight: 500;
+}
+
+/* 正文链接去掉下划线，与原站点一致 */
+.prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-decoration: none;
+}
+
+.prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)):hover {
+  text-decoration: underline;
+}
+
+/* 深色模式切换动画（View Transitions 圆形扩散）
+   关闭默认的淡入淡出，改由 ThemeToggle 对新视图做 clip-path 圆形揭开 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* 新主题在上层展开，旧主题保持在下层 */
+::view-transition-new(root) {
+  z-index: 1;
+}
+::view-transition-old(root) {
+  z-index: 0;
+}

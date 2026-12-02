@@ -3,14 +3,8 @@
 # 这里关闭该严格模式（改为仅告警），并显式声明需要/不需要构建脚本的依赖。
 strictDepBuilds: false
 allowBuilds:
-  # esbuild 的安装脚本需要执行（平台二进制）
+  # sharp（Next.js 图片处理）与 esbuild 的安装脚本需要执行（平台二进制）
+  sharp: true
   esbuild: true
   # pnpm 是部署环境 `npm install pnpm` 引入的依赖，不需要执行其构建脚本
   pnpm: false
-
-# pnpm v11+ 不再读取 package.json 的 pnpm.overrides，依赖覆盖统一放在这里
-overrides:
-  less: 4.6.7
-  # 固定 algoliasearch，避免解析到镜像尚未同步的新版本
-  # （其依赖 @algolia/monitoring@1.60.0 在部署环境缺失，导致 npm/pnpm 安装 ETARGET 失败）
-  algoliasearch: 5.55.1
