@@ -6,8 +6,8 @@ const withMDX = createMDX();
 /**
  * 本机所有 IPv4 地址（含 127.0.0.1 与局域网 IP）。
  * Next.js 16 开发模式默认只允许 localhost 访问 HMR 等开发资源，
- * 用手机通过局域网 IP 访问 `pnpm dev` 时会被拦截，导致页面无法完成水合、所有交互失效。
- * 仅影响开发服务器，对 `pnpm build` 的静态产物没有影响。
+ * 用手机通过局域网 IP 访问 `bun run dev` 时会被拦截，导致页面无法完成水合、所有交互失效。
+ * 仅影响开发服务器，对 `bun run build` 的静态产物没有影响。
  */
 const localHosts = Object.values(networkInterfaces())
   .flat()

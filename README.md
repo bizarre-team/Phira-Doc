@@ -7,17 +7,17 @@ See ON [Phira-Doc](https://phira-doc.star-trip.space)
 本站基于 [Fumadocs](https://fumadocs.dev)（Next.js 静态导出）构建。
 
 ```bash
-pnpm install
-pnpm dev       # 本地开发：http://localhost:3000
-pnpm build     # 构建静态站点，输出到 out/
-pnpm preview   # 本地预览构建产物
+bun install
+bun run dev       # 本地开发：http://localhost:3000
+bun run build     # 构建静态站点，输出到 out/
+bun run preview   # 本地预览构建产物
 ```
 
 ## 目录结构
 
-- `content/docs/zh`、`content/docs/en`：中英文文档（MDX），`meta.json` 控制侧边栏顺序与分组
+- `content/docs/zh`、`content/docs/en`、`content/docs/ja`、`content/docs/ko`：各语言文档（MDX），`meta.json` 控制侧边栏顺序与分组
 - `public/`：图片、图标等静态资源
-- `app/`：页面路由（中文无前缀，英文为 `/en` 前缀）
+- `app/`：页面路由（中文无前缀，其余语言为 `/en`、`/ja`、`/ko` 前缀）
 - `components/`、`lib/`：首页、页脚、名词注释等组件与站点配置
 
 ## 写作语法

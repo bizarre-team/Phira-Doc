@@ -18,6 +18,3 @@ next-env.d.ts
 # 其他
 .DS_Store
 .vercel
-
-# 锁文件（沿用原仓库设置，不提交）
-pnpm-lock.yaml

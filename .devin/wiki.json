@@ -16,7 +16,7 @@
     },
     {
       "title": "Documentation Site Infrastructure",
-      "purpose": "Describes how this documentation site is built: Fumadocs framework on Next.js with static export (output: 'export'), dual-locale (zh-Hans / en) structure under content/docs, built-in static search (Orama, Chinese supported), name-annotation popovers via a custom remark plugin, a View Transitions circular-reveal dark-mode toggle, an external-link confirmation dialog with a domain/URL whitelist, custom fonts (Google Sans / JetBrains Mono), and the pnpm build pipeline.",
+      "purpose": "Describes how this documentation site is built: Fumadocs framework on Next.js with static export (output: 'export'), dual-locale (zh-Hans / en) structure under content/docs, built-in static search (Orama, Chinese supported), name-annotation popovers via a custom remark plugin, a View Transitions circular-reveal dark-mode toggle, an external-link confirmation dialog with a domain/URL whitelist, custom fonts (Google Sans / JetBrains Mono), and the bun build pipeline.",
       "parent": "Phira-Doc Overview",
       "page_notes": [
         {
