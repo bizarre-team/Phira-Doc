@@ -1,0 +1,46 @@
+---
+title: "Android で Phira マルチプレイサーバーを動かす"
+sidebarTitle: "Termux (Android)"
+---
+
+<Callout type="warn" title="未検証の翻訳">
+
+この日本語ドキュメントは機械翻訳をもとに補完したもので、内容はまだ人手で検証されていません。参考用としてご利用ください。
+
+</Callout>
+
+## ビルド済みバイナリを使う
+
+1. [ZeroTermux](https://github.com/hanxinhao000/ZeroTermux/releases/tag/ZeroTermux-0.118.3.53) をダウンロードしてインストールします（Termux でも可）。
+2. `apt update && apt upgrade` を実行します。
+3. [Phira ダウンロードサイト](https://phira.dmocken.top/mulity?name=%E5%A4%9C%E6%B0%8F%E6%A2%A6%E6%83%B3%E5%AE%B6#mulity-download) からビルド済みバイナリの URL をコピーします。
+4. `wget [url]` を実行してダウンロードします。
+5. `./phira-mp-server` または `RUST_LOG=debug ./phira-mp-server` を実行して起動します（後者はログ出力が追加されます）。
+6. カスタムポートを使う場合は `--port [ポート]` を追加します。例: `RUST_LOG=debug ./phira-mp-server --port 11451`。
+7. 外部公開するには、ポートフォワーディングやトンネルをご自身で設定してください。
+
+## サーバーを自分でビルドする
+
+1. [ZeroTermux](https://github.com/hanxinhao000/ZeroTermux/releases/tag/ZeroTermux-0.118.3.53)（または Termux）をインストールします。
+2. ZeroTermux を開き、利用規約に同意してから、画面左端からスワイプしてメニューを開き、必要に応じてパッケージソースを切り替えます。Y/I/N のプロンプトでは必要に応じて Enter を押します。
+3. `pkg install rust` を実行します。
+4. `pkg install pkg-config` を実行します。
+5. `pkg install git` を実行します。
+6. `git clone https://github.com/TeamFlos/phira-mp.git` を実行します（必要に応じてプロキシを使用）。
+7. `chmod -c 755 phira-mp` を実行します。
+8. `cd phira-mp` を実行します。
+9. `cargo update` を実行します。
+10. `cargo build --release -p phira-mp-server` を実行します（直接実行する場合は `cargo run`）。
+11. バイナリは `/data/data/.../phira-mp/target/release` にあります（パスは Termux によって異なります）。
+
+## サーバーの再起動
+
+- ZeroTermux で `phira-mp-server` のあるフォルダに移動し、`./phira-mp-server` を実行します。ソースからビルドした場合、バイナリは `phira-mp/target/release` 以下にあります。
+
+## FAQ
+
+1. ビルド中に `warning: spurious network error (3 tries remaining)... HTTP/2 stream...` が表示される場合は、VPN を有効にしてビルドを再実行してみてください。
+2. ビルドには時間がかかることがあります。安定したネットワークを確保してください。
+3. ドキュメントの誤りについては、[Phira QQ チャンネル](https://pd.qq.com/s/ezgv3q71g) の @Dmocken までご連絡いただくか、[フィードバック](https://phira.dmocken.top/report) をご利用ください。
+
+[Phira FAQ（随時更新）](/ja/help)

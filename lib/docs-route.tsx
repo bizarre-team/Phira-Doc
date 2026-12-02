@@ -30,6 +30,8 @@ export function DocsRouteLayout({ lang, children }: { lang: Locale; children: Re
 const editLabel: Record<Locale, string> = {
   zh: '在 GitHub 上编辑此页',
   en: 'Edit this page on GitHub',
+  ja: 'このページを GitHub で編集',
+  ko: '이 페이지를 GitHub에서 편집',
 };
 
 /** 文档页面渲染 */

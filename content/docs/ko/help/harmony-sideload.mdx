@@ -1,0 +1,85 @@
+---
+title: "HarmonyOS HAP 사이드로드 가이드"
+---
+
+<Callout type="warn" title="검수되지 않은 번역">
+
+이 한국어 문서는 기계 번역을 바탕으로 보완한 것으로, 내용이 아직 사람 손으로 검수되지 않았습니다. 참고용으로만 사용하세요.
+
+</Callout>
+
+이 페이지는 HarmonyOS 기기에 HAP 패키지를 설치하는 일반적인 절차를 정리한 것입니다. 메뉴 이름은 기종과 시스템 버전에 따라 다를 수 있지만, 전체 흐름은 대체로 같습니다.
+
+## 사전 준비
+
+- Phira HAP 패키지:
+  - [GitHub Releases](https://github.com/TeamFlos/phira/releases)
+  - [Dmocken의 Phira 다운로드 사이트](https://phira.dmocken.top/) (서드파티 미러)
+- HarmonyOS 기기 (이 가이드는 주로 HarmonyOS NEXT가 아닌 기기를 대상으로 합니다)
+- [Auto Installer (小白调试助手)](https://github.com/likuai2010/auto-installer/releases)
+
+## Auto Installer (小白调试助手)
+
+GitHub Releases 페이지에서 패키지 두 개를 다운로드합니다.
+
+- 하나는 `.hap` 또는 `.app` 패키지 (이후 앱 내 업데이트용)
+- 다른 하나는 아무 플랫폼용 패키지라도 괜찮습니다
+- **두 파일은 반드시 같은 버전을 다운로드하세요. 버전이 다르면 함께 동작하지 않을 수 있습니다**
+
+卓易通(Zhuoyitong)을 통해 Auto Installer의 APK 버전을 설치할 수도 있지만, 검증되지 않았습니다. 시도해 보려면 [이 릴리스 링크](https://github.com/likuai2010/auto-installer/releases/tag/2.5.0)를 참고하세요.
+
+<Callout type="idea">
+
+**Windows**: 처음 실행하면 Java 설치를 요청합니다. 그대로 설치하고 계속 진행하세요.
+
+**macOS**: 처음 실행할 때 터미널에서 `xattr -d com.apple.quarantine /Applications/小白调试助手.app`를 실행하고, Java가 설치되어 있는지 확인하세요.
+
+**Linux**: root로 실행하지 마세요. `zenity`가 필요합니다: [zenity](https://gitlab.gnome.org/GNOME/zenity).
+
+</Callout>
+
+
+## 무선 디버깅 활성화
+
+1. **설정** -> **기기 이름**을 열고 **휴대전화 정보**로 이동합니다.
+2. **소프트웨어 버전**을 빠르게 5번 탭하여 개발자 모드를 활성화합니다.
+3. **설정** -> **시스템** -> **개발자 옵션**으로 돌아갑니다.
+4. **무선 디버깅**을 찾아 활성화합니다.
+5. 하위 페이지에서 기기의 IP 주소와 포트를 메모합니다.
+
+![무선 디버깅](/assets/img/help/无线调试.png)
+
+## 개발자 계정
+
+사이드로드에는 개발자 계정으로 서명하는 과정이 필요합니다. 실명 인증을 하지 않으면 사이드로드한 앱의 유효 기간은 14일뿐입니다. 인증 후에는 180일로 연장됩니다.
+
+1. [Huawei Developer - 개발자 정보](https://developer.huawei.com/consumer/cn/console/setting/profile)를 열고 Huawei 계정으로 가입하거나 로그인합니다.
+2. 프로필을 입력하고 실명 인증을 완료합니다.
+
+## Phira 사이드로드
+
+1. 로그인
+
+   **로그인**을 클릭하고 브라우저에서 Huawei 계정으로 로그인한 뒤 **허용**을 클릭하고, "로그인 성공! 돌아가 주세요!"가 표시될 때까지 기다립니다.
+
+2. 기기 연결
+
+   **기기 연결**을 클릭하고 위에서 얻은 IP와 포트를 입력한 뒤 연결합니다.
+
+   ![기기 연결](/assets/img/help/连接设备.png)
+
+3. `.hap` 또는 `.app` 파일 선택
+
+   **선택**을 클릭하고 다운로드한 Phira HAP 패키지를 고른 뒤, 도구에 표시되는 패키지 이름/기기 호환성을 확인합니다.
+
+4. 사이드로드 시작
+
+   **디버깅 시작**을 클릭하고 모든 단계가 정상적으로 완료될 때까지 기다립니다. 오류가 표시되면 오류 메시지에 따라 수정한 뒤 **디버깅 시작**을 다시 시도하세요.
+
+## 간편 업데이트
+
+같은 방법으로 Auto Installer 자체의 `.hap` 또는 `.app` 패키지를 사이드로드할 수 있습니다. 그러면 이후 앱 업데이트는 새 HAP 패키지를 Auto Installer로 바로 보내기만 하면 됩니다. Huawei 계정에 로그인하고 기기를 다시 연결하는 것만으로 업데이트를 빠르게 사이드로드할 수 있습니다.
+
+## 기타
+
+- 디버깅 인증서 유효 기간 확인: [AppGallery Connect](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html#/harmonyOSDevPlatform/9249519184596237889)

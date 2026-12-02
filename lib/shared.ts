@@ -26,6 +26,20 @@ export const siteMeta = {
     ogLocale: 'en_US',
     htmlLang: 'en',
   },
+  ja: {
+    title: 'Phira ガイド & FAQ',
+    description:
+      'Phira のコミュニティ製ドキュメント。インストール手順、FAQ、マルチプレイサーバー構築ガイドなどを収録し、初めての方をサポートします。',
+    ogLocale: 'ja_JP',
+    htmlLang: 'ja',
+  },
+  ko: {
+    title: 'Phira 가이드 & FAQ',
+    description:
+      'Phira 커뮤니티가 관리하는 문서로, 설치 가이드·FAQ·멀티플레이 서버 구축 튜토리얼 등을 담아 처음 시작하는 사용자를 돕습니다.',
+    ogLocale: 'ko_KR',
+    htmlLang: 'ko',
+  },
 } as const;
 
 /** 根据站内路径生成绝对 URL */

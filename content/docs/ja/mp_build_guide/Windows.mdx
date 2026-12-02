@@ -1,0 +1,63 @@
+---
+title: "Windows での Phira マルチプレイサーバーの構築"
+sidebarTitle: "Windows"
+---
+
+<Callout type="warn" title="未検証の翻訳">
+
+この日本語ドキュメントは機械翻訳をもとに補完したもので、内容はまだ人手で検証されていません。参考用としてご利用ください。
+
+</Callout>
+
+## ビルド済みバイナリを使う（最も簡単な方法）
+
+1. [Phira ダウンロードサイト](https://phira.dmocken.top/mulity?name=%E5%A4%9C%E6%B0%8F%E6%A2%A6%E6%83%B3%E5%AE%B6#mulity-download) にアクセスし、ビルド済みの Windows 版パッケージをダウンロードします。
+2. 実行ファイルをダブルクリックするか、**CMD** から実行します。
+3. **カスタムポート:** 任意のポートを指定したい場合は、CMD から実行して `--port` フラグを追加します。
+   例: `RUST_LOG=debug ./phira-mp-server --port 11451`
+4. **外部公開:** サーバーをインターネット経由で接続可能にしたい場合は、ポートフォワーディングやトンネリングをご自身で設定してください。
+
+---
+
+## Phira サーバーを手動でコンパイルする
+
+### 1. Git のインストールとソースコードのダウンロード
+1. まず [Git ツール](https://git-scm.com/) をダウンロードしてインストールします。
+2. 任意の場所に新しいフォルダを作成し、次のコマンドで Phira-mp のソースコードをダウンロードします:
+   `git clone https://github.com/TeamFlos/phira-mp.git`
+   （GitHub CLI を使う場合は `gh repo clone TeamFlos/phira-mp` でも可）。
+
+### 2. Rust のインストール
+1. [Rust 公式サイト](https://rust-lang.org/) にアクセスし、Rust をダウンロードしてインストールします。
+2. Rust インストーラーを実行します。
+3. 選択プロンプトでは **Option 1**（デフォルト）を選びます。
+
+    <Callout type="idea">
+
+    **MSVC** がインストールされていない場合は自動的にダウンロードされます。Phira-mp には Rust **1.70.0** 以降が必要です。
+
+    </Callout>
+
+4. インストール後、PC を再起動します。任意のターミナルで `rustc -V` を実行し、バージョン番号が表示されればインストール成功です。
+
+### 3. Phira-mp のコンパイル
+1. ソースコードを clone したフォルダに移動します。
+2. 次のコマンドを実行します:
+   `cargo build --release -p phira-mp-server`
+   これにより必要なライブラリが自動的にダウンロードされ、コンパイルが始まります。
+3. 完了すると「**Finished**」というメッセージが表示されます。コンパイル済みファイルは `/phira-mp/target/release` ディレクトリにあります。
+
+---
+
+## サーバーの再起動方法
+`phira-mp-server.exe` ファイルを再度ダブルクリックするだけでサービスが再起動します。
+
+---
+
+## よくある質問（FAQ）
+
+1. **ネットワークエラー:** コンパイル中に `warning: spurious network error (3 tries remaining): [55] Failed sending data to the peer` が表示される場合は、VPN／プロキシを使って再試行してください。
+2. **コンパイル時間:** コンパイルにはかなりの時間がかかることがあります。事前にネットワーク接続が安定していることを確認してください。
+3. **フィードバック:** 本ドキュメントに誤りを見つけた場合は、[Phira 公式 QQ チャンネル](https://pd.qq.com/s/ezgv3q71g) の **@Dmocken** までご連絡いただくか、[Phira フィードバック](https://phira.dmocken.top/report) からご報告ください。
+
+[Phira FAQ（随時更新）](/ja/help)

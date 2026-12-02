@@ -1,0 +1,63 @@
+---
+title: "Windows에서 Phira 멀티플레이 서버 구축하기"
+sidebarTitle: "Windows"
+---
+
+<Callout type="warn" title="검수되지 않은 번역">
+
+이 한국어 문서는 기계 번역을 바탕으로 보완한 것으로, 내용이 아직 사람 손으로 검수되지 않았습니다. 참고용으로만 사용하세요.
+
+</Callout>
+
+## 빌드된 바이너리 사용 (가장 쉬운 방법)
+
+1. [Phira 다운로드 사이트](https://phira.dmocken.top/mulity?name=%E5%A4%9C%E6%B0%8F%E6%A2%A6%E6%83%B3%E5%AE%B6#mulity-download)에 접속해 빌드된 Windows용 패키지를 다운로드합니다.
+2. 실행 파일을 더블클릭하거나 **CMD**로 실행합니다.
+3. **사용자 지정 포트:** 원하는 포트를 지정하려면 CMD로 실행하면서 `--port` 플래그를 추가합니다.
+   예: `RUST_LOG=debug ./phira-mp-server --port 11451`
+4. **외부 공개:** 서버를 인터넷을 통해 접속 가능하게 하려면 포트 포워딩이나 터널링을 직접 설정하세요.
+
+---
+
+## Phira 서버를 수동으로 컴파일하기
+
+### 1. Git 설치 및 소스 코드 다운로드
+1. 먼저 [Git 도구](https://git-scm.com/)를 다운로드하여 설치합니다.
+2. 아무 위치에나 새 폴더를 만들고, 다음 명령으로 Phira-mp 소스 코드를 다운로드합니다:
+   `git clone https://github.com/TeamFlos/phira-mp.git`
+   (GitHub CLI를 사용한다면 `gh repo clone TeamFlos/phira-mp`도 가능).
+
+### 2. Rust 설치
+1. [Rust 공식 사이트](https://rust-lang.org/)에 접속해 Rust를 다운로드하여 설치합니다.
+2. Rust 설치 도구를 실행합니다.
+3. 선택 프롬프트에서 **Option 1**(기본값)을 선택합니다.
+
+    <Callout type="idea">
+
+    컴퓨터에 **MSVC**가 설치되어 있지 않으면 자동으로 다운로드됩니다. Phira-mp에는 Rust **1.70.0** 이상이 필요합니다.
+
+    </Callout>
+
+4. 설치 후 컴퓨터를 재부팅합니다. 아무 터미널에서나 `rustc -V`를 실행해 버전 번호가 표시되면 설치에 성공한 것입니다.
+
+### 3. Phira-mp 컴파일
+1. 소스 코드를 clone한 폴더로 이동합니다.
+2. 다음 명령을 실행합니다:
+   `cargo build --release -p phira-mp-server`
+   그러면 필요한 라이브러리가 자동으로 다운로드되고 컴파일이 시작됩니다.
+3. 완료되면 "**Finished**" 메시지가 표시됩니다. 컴파일된 파일은 `/phira-mp/target/release` 디렉터리에 있습니다.
+
+---
+
+## 서버 재시작 방법
+`phira-mp-server.exe` 파일을 다시 더블클릭하기만 하면 서비스가 재시작됩니다.
+
+---
+
+## 자주 묻는 질문 (FAQ)
+
+1. **네트워크 오류:** 컴파일 중 `warning: spurious network error (3 tries remaining): [55] Failed sending data to the peer`가 표시되면 VPN/프록시를 사용해 다시 시도하세요.
+2. **컴파일 시간:** 컴파일 과정은 상당한 시간이 걸릴 수 있으니, 미리 네트워크 연결이 안정적인지 확인하세요.
+3. **피드백:** 이 문서에서 오류를 발견하면 [Phira 공식 QQ 채널](https://pd.qq.com/s/ezgv3q71g)의 **@Dmocken**에게 연락하거나 [Phira 피드백](https://phira.dmocken.top/report)을 통해 보고해 주세요.
+
+[Phira FAQ (지속 업데이트)](/ko/help)

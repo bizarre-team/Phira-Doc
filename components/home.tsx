@@ -26,7 +26,7 @@ export interface HomeContent {
 }
 
 /** 首页内容（与原 VitePress 首页 frontmatter 保持一致） */
-export const homeContent: Record<'zh' | 'en', HomeContent> = {
+export const homeContent: Record<'zh' | 'en' | 'ja' | 'ko', HomeContent> = {
   zh: {
     name: 'Phira',
     text: 'Phigros 二创社区',
@@ -66,6 +66,60 @@ export const homeContent: Record<'zh' | 'en', HomeContent> = {
         icon: '/svg/tools.svg',
         title: 'Server Setup',
         details: 'Multiplayer server deployment guides for Termux, Windows, and Linux',
+      },
+    ],
+  },
+  ja: {
+    name: 'Phira',
+    text: 'Phigros 二次創作コミュニティ',
+    actions: [
+      { theme: 'brand', text: 'ヘルプ', link: '/ja/help' },
+      { theme: 'alt', text: 'マルチプレイサーバー状態', link: 'https://phira.dmocken.top/status/' },
+      { theme: 'alt', text: 'GitHub', link: 'https://github.com/Teamflos/Phira' },
+    ],
+    image: { src: '/favicon.png', alt: 'Phira' },
+    features: [
+      {
+        icon: '/svg/gamepad.svg',
+        title: 'はじめに',
+        details: 'ダウンロード・インストール・登録・ログインを済ませて Phira を始めましょう',
+      },
+      {
+        icon: '/svg/book.svg',
+        title: 'FAQ',
+        details: 'インストール、オンラインサービス、マルチプレイ、リソースパック、HarmonyOS サイドロードなど',
+      },
+      {
+        icon: '/svg/tools.svg',
+        title: 'サーバー構築',
+        details: 'Termux・Windows・Linux 向けのマルチプレイサーバー構築ガイド',
+      },
+    ],
+  },
+  ko: {
+    name: 'Phira',
+    text: 'Phigros 2차 창작 커뮤니티',
+    actions: [
+      { theme: 'brand', text: '도움말', link: '/ko/help' },
+      { theme: 'alt', text: '멀티플레이 서버 상태', link: 'https://phira.dmocken.top/status/' },
+      { theme: 'alt', text: 'GitHub', link: 'https://github.com/Teamflos/Phira' },
+    ],
+    image: { src: '/favicon.png', alt: 'Phira' },
+    features: [
+      {
+        icon: '/svg/gamepad.svg',
+        title: '시작하기',
+        details: '다운로드·설치·회원가입·로그인을 마치고 Phira를 시작하세요',
+      },
+      {
+        icon: '/svg/book.svg',
+        title: 'FAQ',
+        details: '설치, 온라인 서비스, 멀티플레이, 리소스 팩, HarmonyOS 사이드로드 등',
+      },
+      {
+        icon: '/svg/tools.svg',
+        title: '서버 구축',
+        details: 'Termux·Windows·Linux용 멀티플레이 서버 구축 가이드',
       },
     ],
   },

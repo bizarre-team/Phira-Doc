@@ -1,0 +1,127 @@
+---
+title: "Linux 向け Phira MP サーバーガイド"
+sidebarTitle: "Linux"
+---
+
+<Callout type="warn" title="未検証の翻訳">
+
+この日本語ドキュメントは機械翻訳をもとに補完したもので、内容はまだ人手で検証されていません。参考用としてご利用ください。
+
+</Callout>
+
+### ビルド済みサーバーバイナリを使う
+
+1. [Phira ダウンロードサイト](https://phira.dmocken.top/mulity?name=%E5%A4%9C%E6%B0%8F%E6%A2%A6%E6%83%B3%E5%AE%B6#mulity-download) など信頼できる入手先から、コンパイル済みの実行ファイルを入手します。
+2. `wget [リンク]` を使って実行ファイルをサーバーにダウンロードします。ダウンロードしたファイルが圧縮アーカイブ（.zip）の場合は、先に展開し、`cd [パス]` で実行ファイルの場所に移動する必要があります。
+3. `./[ファイル名]` または `./[ファイル名] --port [ポート]` で実行します。
+
+### 公式 Rust 版を自分でビルドする
+
+1. Rust がインストールされていない場合は、まずインストールしてください。[https://www.rust-lang.org/tools/install](https://www.rust-lang.org/tools/install) の手順に従えます。
+
+   Ubuntu または Debian ユーザーで `curl` がインストールされていない場合は、次のコマンドでインストールします:
+
+   ```shell
+   sudo apt install curl
+   ```
+
+   Fedora または CentOS ユーザーは次のコマンドを使います:
+
+   ```shell
+   sudo yum install curl
+   ```
+
+   curl のインストール後、次のコマンドで Rust をインストールします:
+
+   ```shell
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   ```
+
+2. 次に、リポジトリをサーバーに clone します。
+   まず git をインストールします:
+
+   | Linux ディストリビューション | インストールコマンド |
+   | :--- | :--- |
+   | **Debian / Ubuntu** | `sudo apt update && sudo apt install git` |
+   | **RHEL / CentOS 7 以前** | `sudo yum install git` |
+   | **RHEL / CentOS 8+ / Fedora** | `sudo dnf install git` |
+   | **Arch Linux** | `sudo pacman -S git` |
+   | **openSUSE** | `sudo zypper install git` |
+
+   インストール後、ローカルフォルダにリポジトリを clone します:
+
+   ```shell
+   git clone https://github.com/TeamFlos/phira-mp.git
+   ```
+
+3. 続いて、プロジェクトをビルドします:
+
+   ```shell
+   cd phira-mp
+   cargo build --release -p phira-mp-server
+   ```
+
+#### サーバーの実行
+
+- 次のコマンドでアプリケーションを実行できます:
+
+   ```shell
+   RUST_LOG=info target/release/phira-mp-server
+   ```
+
+- パラメータでポートを指定することもできます:
+
+   ```shell
+   RUST_LOG=info target/release/phira-mp-server --port 8080
+   ```
+
+### Docker の場合
+
+1. Dockerfile を作成します:
+
+```dockerfile
+FROM ubuntu:22.04
+
+RUN apt-get update && apt-get -y upgrade && apt-get install -y curl git build-essential pkg-config openssl libssl-dev
+
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+WORKDIR /root/
+RUN git clone https://github.com/TeamFlos/phira-mp
+WORKDIR /root/phira-mp
+RUN cargo build --release -p phira-mp-server
+
+ENTRYPOINT ["/root/phira-mp/target/release/phira-mp-server", "--port", "<preferred-port>"]
+```
+
+2. イメージをビルドします:
+   `docker build --tag phira-mp .`
+3. コンテナを実行します:
+   `docker run -it --name phira-mp -p <preferred-port>:<preferred-port> --restart=unless-stopped phira-mp`
+
+#### トラブルシューティング
+
+OpenSSL 関連の問題が発生した場合は、libssl-dev（Ubuntu または Debian）または openssl-devel（Fedora または CentOS）がインストールされていることを確認してください。それでも解決しない場合は、コンパイル時に OPENSSL_DIR 環境変数を設定できます。
+
+Linux 上で Linux 向けにコンパイルしていて、pkg-config が見つからないというメッセージが表示される場合は、インストールが必要なことがあります:
+
+```shell
+# Ubuntu または Debian の場合
+sudo apt install pkg-config libssl-dev
+
+# Fedora または CentOS の場合
+sudo dnf install pkg-config openssl-devel
+```
+
+その他の問題については、具体的なエラーメッセージを参照し、環境を適宜調整してください。
+
+#### 監視
+
+実行中のプロセスと、それがリッスンしているポートを確認できます:
+
+```shell
+ps -aux | grep phira-mp-server
+netstat -tuln | grep 12346
+```
+
+![result](/assets/img/mp_build_guide/302049639-bb25398b-75af-47c3-8ba4-e609be26177b.png)
