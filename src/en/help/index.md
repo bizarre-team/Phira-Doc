@@ -129,11 +129,6 @@ This is the *Phira FAQ Self-Help Documentation* written by Phira support volunte
 
 - If chart loading or downloading fails, check whether the app is the latest version[+version-check]. If it is already the latest version, then it is a server issue, or your access is being restricted due to frequent requests; it will recover after a while.
 - If chart scores cannot be uploaded and you see: `! Still uploading score`, it means the server's network condition is poor at the moment. If you do not care about the score, we suggest playing in offline mode.
-- If you see: `This play does not count`, it means the score was judged invalid by the system due to local settings or actions and will not be counted or uploaded. Check the following items one by one; in most cases you can locate the cause:
-  1. **MOD enabled[+mod]**: including but not limited to modified judgment, auto-play, invincibility, and other cheating features; the system will directly disqualify the score.
-  2. **Keyboard mode enabled[+non-touch]**: when playing with a keyboard or other non-touch input devices, the score will not be counted.
-  3. **Offline mode enabled**: in offline mode, scores cannot be uploaded to the server, so they are not counted in the rankings.
-  4. **Speed-change enabled**: after enabling speed change in Settings, the score of that play will not be counted.
 
 ::::: details Charts fail to download or download slowly? Click to view:
 - Check whether the network is working
@@ -166,6 +161,18 @@ Or... try other languages?
 :::::
 
 ## Gameplay & content
+
+### Reasons a play is not counted
+
+- If you see: `This play does not count`, it means the score was judged invalid by the system due to local settings or actions and will not be counted or uploaded. Check the following items one by one; in most cases you can locate the cause:
+  1. **MOD enabled[+mod]**: including but not limited to modified judgment, auto-play, invincibility, and other cheating features; the system will directly disqualify the score.
+     - **Check**: open the affected chart, tap the wrench icon in the top-right corner, and see whether any MOD is enabled.
+  2. **Keyboard mode enabled[+non-touch]**: when playing with a keyboard or other non-touch input devices, the score will not be counted.
+     - **Check**: return to the Phira home screen, tap Settings in the bottom-right corner, go to "Charts", scroll down, and check whether the `Play with keyboard` switch is on.
+  3. **Offline mode enabled**: in offline mode, scores cannot be uploaded to the server, so they are not counted in the rankings.
+     - **Check**: return to the Phira home screen, tap `Settings → General` in the bottom-right corner, and check whether `Offline mode` is enabled.
+  4. **Speed-change enabled**: after enabling speed change in Settings, the score of that play will not be counted.
+     - **Check**: return to the Phira home screen, tap `Settings → Charts → Speed` in the bottom-right corner, and check whether it is the default value `1.00`.
 
 ### About RKS[+rks]
 
