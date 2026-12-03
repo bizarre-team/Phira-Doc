@@ -18,6 +18,8 @@ const localHosts = Object.values(networkInterfaces())
 const config = {
   // 输出纯静态站点（out/ 目录），无需 Node.js 服务端即可部署
   output: 'export',
+  // 保持无尾斜杠的规范地址：路由产出 out/help.html，访问 /help 即可
+  trailingSlash: false,
   reactStrictMode: true,
   // 静态导出不支持 Next.js 图片优化服务
   images: { unoptimized: true },
