@@ -1,6 +1,7 @@
 'use client';
 import SearchDialog from '@/components/search';
 import { ExternalLinkGuard } from '@/components/external-link-guard';
+import { ThemeFollowSync } from '@/components/theme-toggle';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { ComponentProps, ReactNode } from 'react';
 
@@ -15,6 +16,7 @@ export function Provider({
     <RootProvider i18n={i18n} search={{ SearchDialog }}>
       {children}
       <ExternalLinkGuard />
+      <ThemeFollowSync />
     </RootProvider>
   );
 }
