@@ -56,6 +56,8 @@ export function IcpBeian() {
       href="https://beian.miit.gov.cn/"
       target="_blank"
       rel="noopener noreferrer"
+      // 弹窗里显示平台名称，而不是备案号本身
+      data-guard-label="工业和信息化部政务服务平台"
       className="transition-colors hover:text-fd-primary"
     >
       {icp}

@@ -82,8 +82,9 @@ export function ExternalLinkGuard() {
       if (!url) return;
 
       e.preventDefault();
-      // 链接文字作为提示；折叠空白，过长则截断
-      const label = (anchor.textContent ?? '').replace(/\s+/g, ' ').trim();
+      // 优先取链接上的 data-guard-label（如备案号链接显示平台名称）；
+      // 否则用链接文字，折叠空白，过长则截断
+      const label = (anchor.dataset.guardLabel ?? anchor.textContent ?? '').replace(/\s+/g, ' ').trim();
       setTarget({
         url,
         label: label.length > 60 ? label.slice(0, 60) + '…' : label,
