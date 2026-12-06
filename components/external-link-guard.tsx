@@ -1,16 +1,28 @@
 'use client';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
 import { Dialog } from '@base-ui/react/dialog';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { isWhitelisted } from '@/lib/external-link-whitelist';
+import { i18n, type Locale } from '@/lib/i18n';
 
-const text = {
+/** 确认框文案 */
+interface GuardText {
+  title: string;
+  /** {label} 为所点链接的文字；无文字时回退到 fallbackLabel */
+  desc: (label: string) => ReactNode;
+  fallbackLabel: string;
+  cancel: string;
+  confirm: string;
+}
+
+const strongCls = 'font-semibold text-fd-foreground';
+
+const text: Record<Locale, GuardText> = {
   zh: {
     title: '即将离开本站',
-    // {label} 为所点链接的文字；无文字时回退到“外部网站”
     desc: (label: string) => (
       <>
-        你即将前往 <strong className="font-semibold text-fd-foreground">{label}</strong>，是否继续？
+        你即将前往 <strong className={strongCls}>{label}</strong>，是否继续？
       </>
     ),
     fallbackLabel: '外部网站',
@@ -21,14 +33,37 @@ const text = {
     title: 'Leaving this site',
     desc: (label: string) => (
       <>
-        You are about to visit <strong className="font-semibold text-fd-foreground">{label}</strong>. Continue?
+        You are about to visit <strong className={strongCls}>{label}</strong>. Continue?
       </>
     ),
     fallbackLabel: 'an external website',
     cancel: 'Cancel',
     confirm: 'Continue',
   },
-} as const;
+  ja: {
+    title: 'このサイトを離れます',
+    desc: (label: string) => (
+      <>
+        <strong className={strongCls}>{label}</strong> へ移動しようとしています。続行しますか？
+      </>
+    ),
+    fallbackLabel: '外部サイト',
+    cancel: 'キャンセル',
+    confirm: '続行',
+  },
+  ko: {
+    title: '이 사이트를 떠납니다',
+    // 韩语助词随末字收音变化，这里用冒号引出目标，避免助词不匹配
+    desc: (label: string) => (
+      <>
+        다음 사이트로 이동합니다: <strong className={strongCls}>{label}</strong>. 계속하시겠습니까?
+      </>
+    ),
+    fallbackLabel: '외부 웹사이트',
+    cancel: '취소',
+    confirm: '계속',
+  },
+};
 
 /** 待跳转的外链信息 */
 interface Target {
@@ -65,7 +100,8 @@ function externalTarget(anchor: HTMLAnchorElement): string | null {
  */
 export function ExternalLinkGuard() {
   const { locale } = useI18n();
-  const t = text[locale === 'en' ? 'en' : 'zh'];
+  // 未知语言回退到默认语言
+  const t = text[locale && locale in text ? (locale as Locale) : i18n.defaultLanguage];
   const [open, setOpen] = useState(false);
   // 关闭时不清空 target，退出动画期间网址文本仍可见，避免内容先于弹窗消失
   const [target, setTarget] = useState<Target | null>(null);
