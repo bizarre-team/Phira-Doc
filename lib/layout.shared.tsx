@@ -43,10 +43,7 @@ export const translations = i18n
 /** 顶部导航链接（沿用原 VitePress nav 配置） */
 const navLinks: Record<Locale, BaseLayoutProps['links']> = {
   zh: [{ text: '常见问题', url: '/help', active: 'nested-url' }],
-  en: [
-    { text: 'Help', url: '/en/help', active: 'nested-url' },
-    { text: 'FAQ', url: '/en/help', active: 'none' },
-  ],
+  en: [{ text: 'FAQ', url: '/en/help', active: 'nested-url' }],
   ja: [{ text: 'ヘルプ', url: '/ja/help', active: 'nested-url' }],
   ko: [{ text: '도움말', url: '/ko/help', active: 'nested-url' }],
 };

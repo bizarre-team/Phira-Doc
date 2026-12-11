@@ -1,4 +1,5 @@
-import { footerData } from '@/lib/footer-data';
+import { getFooterData } from '@/lib/footer-data';
+import type { Locale } from '@/lib/i18n';
 import { Copyright } from 'lucide-react';
 import { IcpBeian } from '@/components/icp-beian';
 
@@ -13,7 +14,8 @@ function SvgIcon({ svg, className }: { svg: string; className?: string }) {
 }
 
 /** 站点页脚：友情链接分组 + 版权信息 */
-export function SiteFooter() {
+export function SiteFooter({ lang = 'zh' }: { lang?: Locale }) {
+  const footerData = getFooterData(lang);
   return (
     <footer className="mt-auto border-t bg-fd-card/40 px-6 py-8 text-sm text-fd-muted-foreground">
       <div className="mx-auto flex max-w-(--fd-layout-width) flex-wrap justify-center gap-x-20 gap-y-6">

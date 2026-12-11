@@ -6,7 +6,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <HomeLayout {...baseOptions('ja')}>
       {children}
-      <SiteFooter />
+      <SiteFooter lang="ja" />
     </HomeLayout>
   );
 }

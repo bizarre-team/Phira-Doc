@@ -12,6 +12,14 @@ function localeHome(lang: Locale) {
   return lang === i18n.defaultLanguage ? '/' : `/${lang}`;
 }
 
+/** 各语言的 SEO 关键词 */
+const siteKeywords: Record<Locale, string[]> = {
+  zh: ['Phira', '音游', '文档', '教程', '帮助', 'MP构建', '常见问题', '安装指南', 'rhythm game', 'documentation'],
+  en: ['Phira', 'Phigros', 'rhythm game', 'documentation', 'guide', 'FAQ', 'multiplayer server', 'install guide'],
+  ja: ['Phira', 'Phigros', '音ゲー', 'リズムゲーム', 'ドキュメント', 'FAQ', 'ガイド', 'マルチプレイサーバー'],
+  ko: ['Phira', 'Phigros', '리듬 게임', '문서', 'FAQ', '가이드', '멀티플레이 서버', '설치 가이드'],
+};
+
 /** 各语言根布局共用的站点级元信息（迁移自原 VitePress head 配置） */
 export function rootMetadata(lang: Locale): Metadata {
   const meta = siteMeta[lang];
@@ -29,7 +37,7 @@ export function rootMetadata(lang: Locale): Metadata {
     metadataBase: new URL(siteUrl),
     title: { default: meta.title, template: `%s | ${meta.title}` },
     description: meta.description,
-    keywords: ['Phira', '音游', '文档', '教程', '帮助', 'MP构建', '常见问题', '安装指南', 'rhythm game', 'documentation'],
+    keywords: siteKeywords[lang],
     robots: { index: true, follow: true },
     icons: { icon: '/favicon.png' },
     verification: { other: { 'msvalidate.01': 'C1317A954C0AAF74C61A45FAD5BCF242' } },
@@ -39,7 +47,7 @@ export function rootMetadata(lang: Locale): Metadata {
     },
     openGraph: {
       type: 'website',
-      siteName: 'Phira 文档',
+      siteName: meta.title,
       locale: meta.ogLocale,
       alternateLocale,
       images: [{ url: '/favicon.png', width: 256, height: 256 }],

@@ -60,7 +60,7 @@ export const homeContent: Record<'zh' | 'en' | 'ja' | 'ko', HomeContent> = {
       {
         icon: '/svg/book.svg',
         title: 'FAQ',
-        details: 'Installation, online services, multiplayer, resource packs, HarmonyOS sideloading and more',
+        details: 'Installation, online services, multiplayer, resource packs, troubleshooting and more',
       },
       {
         icon: '/svg/tools.svg',
@@ -87,7 +87,7 @@ export const homeContent: Record<'zh' | 'en' | 'ja' | 'ko', HomeContent> = {
       {
         icon: '/svg/book.svg',
         title: 'FAQ',
-        details: 'インストール、オンラインサービス、マルチプレイ、リソースパック、HarmonyOS サイドロードなど',
+        details: 'インストール、オンラインサービス、マルチプレイ、リソースパック、トラブルシューティングなど',
       },
       {
         icon: '/svg/tools.svg',
@@ -114,7 +114,7 @@ export const homeContent: Record<'zh' | 'en' | 'ja' | 'ko', HomeContent> = {
       {
         icon: '/svg/book.svg',
         title: 'FAQ',
-        details: '설치, 온라인 서비스, 멀티플레이, 리소스 팩, HarmonyOS 사이드로드 등',
+        details: '설치, 온라인 서비스, 멀티플레이, 리소스 팩, 문제 해결 등',
       },
       {
         icon: '/svg/tools.svg',
